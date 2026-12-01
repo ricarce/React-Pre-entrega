@@ -129,10 +129,15 @@ function Cabanas() {
             </p>
           </div>
 
-          <FormularioReserva
-            nombreCabana={casa.nombre}
-            precioNoche={casa.precioNoche}
-          />
+          <div
+            id={casa.id === 1 ? 'reservas' : undefined}
+            className="formulario-reserva-ancla"
+          >
+            <FormularioReserva
+              nombreCabana={casa.nombre}
+              precioNoche={casa.precioNoche}
+            />
+          </div>
         </article>
       ))}
     </section>

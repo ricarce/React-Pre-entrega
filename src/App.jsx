@@ -1,5 +1,4 @@
 
-
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
@@ -9,6 +8,7 @@ import RutaProtegida from './components/RutaProtegida'
 import Home from './pages/Home'
 import Productos from './pages/Productos'
 import Cabanas from './pages/Cabanas'
+import Contacto from './pages/Contacto'
 import Admin from './pages/Admin'
 import Login from './pages/Login'
 import Registro from './pages/Registro'
@@ -33,6 +33,8 @@ function App() {
 
           <Route path="/productos" element={<Productos />} />
 
+          <Route path="/contacto" element={<Contacto />} />
+
           <Route path="/carrito" element={<Carrito />} />
 
           <Route path="/login" element={<Login />} />
@@ -55,3 +57,5 @@ function App() {
 }
 
 export default App
+
+

@@ -1,5 +1,4 @@
 
-
 import { useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -39,7 +38,7 @@ function NavBar() {
           <li><Link to="/cabanas">Cabañas</Link></li>
           <li><Link to="/productos">Productos</Link></li>
           <li><Link to="/contacto">Contacto</Link></li>
-          <li><Link to="/reservas">Reservar</Link></li>
+          <li><Link to="/cabanas#reservas">Reservar</Link></li>
 
           <li>
             <Link to="/carrito">
@@ -81,3 +80,4 @@ function NavBar() {
 }
 
 export default NavBar
+
