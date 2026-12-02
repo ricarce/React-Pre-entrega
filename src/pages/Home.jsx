@@ -1,5 +1,12 @@
 
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import {
+  collection,
+  onSnapshot
+} from 'firebase/firestore'
+
+import { db } from '../firebase/config'
 import './Home.css'
 
 const comodidades = [
@@ -26,6 +33,32 @@ const comodidades = [
 ]
 
 function Home() {
+
+  const [cupones, setCupones] = useState([])
+
+  useEffect(() => {
+
+    const referenciaCupones = collection(db, 'cupones')
+
+    const cancelarSuscripcion = onSnapshot(
+      referenciaCupones,
+      (snapshot) => {
+        const listaCupones = snapshot.docs.map((documento) => ({
+          id: documento.id,
+          ...documento.data()
+        }))
+
+        setCupones(listaCupones)
+      },
+      (error) => {
+        console.error('Error al cargar promociones:', error)
+      }
+    )
+
+    return () => cancelarSuscripcion()
+
+  }, [])
+
   return (
     <div className="home">
 
@@ -51,12 +84,50 @@ function Home() {
               Conocé nuestras cabañas
             </Link>
 
-            <Link to="/reservas" className="home-btn home-btn-secundario">
+            <Link to="/cabanas#reservas" className="home-btn home-btn-secundario">
               Consultar disponibilidad
             </Link>
           </div>
         </div>
       </section>
+
+      {/* PROMOCIONES Y CUPONES */}
+      {cupones.length > 0 && (
+        <section className="home-promociones">
+
+          <div className="home-seccion-titulo">
+            <span className="home-subtitulo">PROMOCIONES</span>
+            <h2>¡Aprovechá nuestros descuentos!</h2>
+            <p>
+              Usá estos códigos para obtener descuentos en tus compras.
+            </p>
+          </div>
+
+          <div className="home-promociones-grid">
+
+            {cupones.map((cupon) => (
+              <article
+                className="home-cupon-card"
+                key={cupon.id}
+              >
+                <span className="home-cupon-icono">🎁</span>
+
+                <h3>{cupon.porcentaje}% de descuento</h3>
+
+                <p>Usá el siguiente código:</p>
+
+                <strong>{cupon.codigo}</strong>
+
+                <span className="home-cupon-aclaracion">
+                  Válido para compras de productos.
+                </span>
+              </article>
+            ))}
+
+          </div>
+
+        </section>
+      )}
 
       {/* PRESENTACIÓN */}
       <section className="home-presentacion">
@@ -152,7 +223,7 @@ function Home() {
           de unos días de descanso en General Belgrano.
         </p>
 
-        <Link to="/reservas" className="home-btn home-btn-reserva">
+        <Link to="/cabanas#reservas" className="home-btn home-btn-reserva">
           Quiero reservar
         </Link>
       </section>
@@ -162,3 +233,4 @@ function Home() {
 }
 
 export default Home
+

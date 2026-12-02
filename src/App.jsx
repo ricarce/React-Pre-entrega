@@ -10,6 +10,7 @@ import Productos from './pages/Productos'
 import Cabanas from './pages/Cabanas'
 import Contacto from './pages/Contacto'
 import Admin from './pages/Admin'
+import GestionCupones from './pages/GestionCupones'
 import Login from './pages/Login'
 import Registro from './pages/Registro'
 import Carrito from './pages/Carrito'
@@ -50,6 +51,15 @@ function App() {
             }
           />
 
+          <Route
+            path="/admin/cupones"
+            element={
+              <RutaProtegida soloAdmin>
+                <GestionCupones />
+              </RutaProtegida>
+            }
+          />
+
         </Routes>
       </Layout>
     </BrowserRouter>
@@ -57,5 +67,4 @@ function App() {
 }
 
 export default App
-
 

@@ -56,7 +56,17 @@ function NavBar() {
               ) : (
                 <>
                   {rol === 'admin' && (
-                    <li><Link to="/admin">Administración</Link></li>
+                    <>
+                      <li>
+                        <Link to="/admin">Administración</Link>
+                      </li>
+
+                      <li>
+                        <Link to="/admin/cupones">
+                          Cupones
+                        </Link>
+                      </li>
+                    </>
                   )}
 
                   <li>
@@ -80,4 +90,3 @@ function NavBar() {
 }
 
 export default NavBar
-

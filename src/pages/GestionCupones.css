@@ -1,0 +1,121 @@
+
+.pagina-gestion-cupones {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+  color: #26352c;
+}
+
+.pagina-gestion-cupones h1 {
+  color: #2f4634;
+  text-align: center;
+}
+
+.pagina-gestion-cupones > p {
+  text-align: center;
+}
+
+.formulario-cupones {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  background-color: #f0eee5;
+  border-radius: 12px;
+}
+
+.formulario-cupones div {
+  margin-bottom: 18px;
+}
+
+.formulario-cupones label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.formulario-cupones input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.formulario-cupones button,
+.boton-eliminar-cupon {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #3f5f45;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.formulario-cupones button:hover {
+  background-color: #2f4634;
+}
+
+.mensaje-cupones {
+  text-align: center;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.lista-cupones {
+  margin-top: 40px;
+}
+
+.lista-cupones h2 {
+  color: #2f4634;
+  text-align: center;
+}
+
+.tabla-cupones {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.tabla-cupones table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.tabla-cupones th,
+.tabla-cupones td {
+  padding: 14px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.tabla-cupones th {
+  background-color: #2f4634;
+  color: white;
+}
+
+.boton-eliminar-cupon {
+  background-color: #a33b32;
+}
+
+.boton-eliminar-cupon:hover {
+  background-color: #812c25;
+}
+
+@media (max-width: 600px) {
+  .pagina-gestion-cupones {
+    width: 95%;
+    margin: 25px auto;
+  }
+
+  .formulario-cupones {
+    padding: 18px;
+  }
+
+  .tabla-cupones th,
+  .tabla-cupones td {
+    padding: 10px 6px;
+    font-size: 0.9rem;
+  }
+}
